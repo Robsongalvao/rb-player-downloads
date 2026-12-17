@@ -1,7 +1,7 @@
 {
-  "versao": "1.0.41",
+  "versao": "1.0.42",
   "apk_64_url": "https://robsongalvao.github.io/rb-player-downloads/RB-Player.apk",
   "apk_32_url": "https://robsongalvao.github.io/rb-player-downloads/RB-Player-32bits.apk",
   "windows_url": "https://robsongalvao.github.io/rb-player-downloads/RB-Player-Windows-instalador.exe",
-  "notas": "Guia de programação dos canais, controle dos pais com PIN, perfis para a família e melhorias no 4K com diagnóstico."
+  "notas": "Filme 4K com tela escura: deteccao e troca de player automatica. Tela de perfis cabe sem rolar. Voltar do player mantem horizontal."
 }
