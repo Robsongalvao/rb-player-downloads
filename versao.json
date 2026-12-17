@@ -1,13 +1,13 @@
 {
-  "versao": "1.0.44",
+  "versao": "1.0.45",
   "apk_64_url": "https://robsongalvao.github.io/rb-player-downloads/RB-Player.apk",
-  "apk_64_tamanho": 37351646,
-  "apk_64_sha256": "baa9f0687619c7b6aef747a06691cdc20a47b463cb8ea16a35d9ec58682aae37",
+  "apk_64_tamanho": 37485246,
+  "apk_64_sha256": "5d4fba1d7acbe5ccbc87c979fd5af839cfd8fdc7772268e6ea118018184ca6c0",
   "apk_32_url": "https://robsongalvao.github.io/rb-player-downloads/RB-Player-32bits.apk",
-  "apk_32_tamanho": 34671392,
-  "apk_32_sha256": "9ba6da59b49b387681dbe0c89ef5603d75cb8d23d740b331586dc325ffa8b5a1",
+  "apk_32_tamanho": 34788612,
+  "apk_32_sha256": "63e47ba7092f7d6995d729516d8cd07f0a01fe61f45fe5e3974fb22d74efbe3b",
   "windows_url": "https://robsongalvao.github.io/rb-player-downloads/RB-Player-Windows-instalador.exe",
-  "windows_tamanho": 27079236,
-  "windows_sha256": "19670657302d7384eec3421cf34e6900070316356f73581b0f86d587c9d349a2",
-  "notas": "Windows: video embutido na janela do app (sem janela separada nem fechamento/reabertura), filme 4K e Full HD estaveis, cache maior e watchdog desktop tolerante. Canal 404/403 falha rapido com mensagem direta."
+  "windows_tamanho": 27091818,
+  "windows_sha256": "f21ddec88c8852a3df7e143fc362a77dad9cccd6c23f4fbee96b55fc9c842476",
+  "notas": "Canais, Filmes e Series em tres colunas: categorias a esquerda, itens no meio e previa tocando a direita; clicar de novo abre tela cheia. Series com temporadas/episodios na previa."
 }
