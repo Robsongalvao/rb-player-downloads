@@ -1,13 +1,13 @@
 {
-  "versao": "1.0.45",
+  "versao": "1.0.46",
   "apk_64_url": "https://robsongalvao.github.io/rb-player-downloads/RB-Player.apk",
   "apk_64_tamanho": 37485246,
-  "apk_64_sha256": "5d4fba1d7acbe5ccbc87c979fd5af839cfd8fdc7772268e6ea118018184ca6c0",
+  "apk_64_sha256": "f9a11d2d89cbdc17e0be5c4946e6176298c947064bd2c746357489f4195de901",
   "apk_32_url": "https://robsongalvao.github.io/rb-player-downloads/RB-Player-32bits.apk",
   "apk_32_tamanho": 34788612,
-  "apk_32_sha256": "63e47ba7092f7d6995d729516d8cd07f0a01fe61f45fe5e3974fb22d74efbe3b",
+  "apk_32_sha256": "e266bc586fde106bf1ce73ad9f30a166e89410ab40b2ae1a30532947619fecb9",
   "windows_url": "https://robsongalvao.github.io/rb-player-downloads/RB-Player-Windows-instalador.exe",
-  "windows_tamanho": 27091818,
-  "windows_sha256": "f21ddec88c8852a3df7e143fc362a77dad9cccd6c23f4fbee96b55fc9c842476",
-  "notas": "Canais, Filmes e Series em tres colunas: categorias a esquerda, itens no meio e previa tocando a direita; clicar de novo abre tela cheia. Series com temporadas/episodios na previa."
+  "windows_tamanho": 27090099,
+  "windows_sha256": "0cc6fa91c3ed75168c45d42213466dc6919910b0e8c1677c65886c7cd424f674",
+  "notas": "Tres colunas proporcionais: no celular deitado a previa de Canais/Filmes/Series cabe inteira, sem corte de video, volume ou botoes. Menu lateral mais estreito em telas menores."
 }
