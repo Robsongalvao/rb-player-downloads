@@ -1,13 +1,13 @@
 {
-  "versao": "1.0.43",
+  "versao": "1.0.44",
   "apk_64_url": "https://robsongalvao.github.io/rb-player-downloads/RB-Player.apk",
   "apk_64_tamanho": 37351646,
-  "apk_64_sha256": "af0b6dab6dc249c219a43c48f86223abacd5f0334fd152736e5ddfdf0b19c02f",
+  "apk_64_sha256": "baa9f0687619c7b6aef747a06691cdc20a47b463cb8ea16a35d9ec58682aae37",
   "apk_32_url": "https://robsongalvao.github.io/rb-player-downloads/RB-Player-32bits.apk",
-  "apk_32_tamanho": 34671396,
-  "apk_32_sha256": "ae1a1ff5d58a4c78c9f68c23467655194bd30a11465eb97a9e014e8a617fe009",
+  "apk_32_tamanho": 34671392,
+  "apk_32_sha256": "9ba6da59b49b387681dbe0c89ef5603d75cb8d23d740b331586dc325ffa8b5a1",
   "windows_url": "https://robsongalvao.github.io/rb-player-downloads/RB-Player-Windows-instalador.exe",
-  "windows_tamanho": 27074751,
-  "windows_sha256": "a93f16f9b0a1b8d54257d94d4bcb29c7ea678f3b27a9eda45f69edea21d953c4",
-  "notas": "Correcao da atualizacao automatica: permissao de instalar, conferencia do download e mensagens claras. Filme 4K HEVC 10-bit: saida SDR 1080p no caminho software e mensagem especifica se o aparelho nao decodificar."
+  "windows_tamanho": 27079236,
+  "windows_sha256": "19670657302d7384eec3421cf34e6900070316356f73581b0f86d587c9d349a2",
+  "notas": "Windows: video embutido na janela do app (sem janela separada nem fechamento/reabertura), filme 4K e Full HD estaveis, cache maior e watchdog desktop tolerante. Canal 404/403 falha rapido com mensagem direta."
 }
