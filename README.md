@@ -5,9 +5,11 @@ Não contém código-fonte nem dados de clientes.
 
 ## Baixar
 
-- **Android / TV Android / TV Box:** baixe `RB-Player.apk` na release mais recente.
-  Na TV, abra o aplicativo **Downloader**, digite o código informado pelo
-  fornecedor e instale.
+- **Android / TV Android / TV Box:** baixe `RB-Player.apk`.
+  Na TV, abra o aplicativo **Downloader** e digite o código **3636580**
+  (`aftv.news/3636580`) para baixar e instalar.
+- **TV antiga (32 bits):** no Downloader, use o código **3795320**
+  (`aftv.news/3795320`) para baixar `RB-Player-32bits.apk`.
 - **Windows:** baixe `RB-Player-Windows-instalador.exe` na release mais recente.
 
 A ativação do aplicativo é feita pelo código gerado no painel do fornecedor.
