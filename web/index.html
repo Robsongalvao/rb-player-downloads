@@ -47,7 +47,7 @@ a{color:#7db9ff}
 .card .badge{color:#ffd54d;font-size:14px;font-weight:bold}
 .chan{float:left;width:330px;margin:0 16px 16px 0;border-radius:14px;border:2px solid transparent;background:#0b2a4a;padding:14px;overflow:hidden}
 .chan img{width:74px;height:56px;object-fit:contain;float:left;margin-right:14px;background:#102f52;border-radius:8px}
-.chan .t{font-size:20px;line-height:1.35;height:56px;overflow:hidden}
+.chan .t{font-size:20px;line-height:1.35;min-height:56px;overflow:hidden}
 .ep{display:block;width:820px;max-width:94%;padding:16px 20px;margin:0 0 12px;border-radius:12px;background:#0b2a4a;border:2px solid transparent;font-size:21px}
 .notice{background:rgba(255,213,77,.12);border:1px solid rgba(255,213,77,.45);border-radius:14px;padding:16px 20px;font-size:19px;line-height:1.55;color:#ffe9a8;max-width:900px;margin:0 0 20px}
 #loading{height:100%;text-align:center;padding-top:34vh;font-size:28px;color:#a9c4de;line-height:1.6}
@@ -112,6 +112,9 @@ a{color:#7db9ff}
    Ativação/listas/presença usam as mesmas RPCs do aplicativo. */
 var SUPABASE_URL = "https://fhjgmpqqnajfbwmrtqby.supabase.co";
 var PUBLISHABLE_KEY = "sb_publishable_n9R5jW9gqrNqv3lCQU73PA_ZuFW-Siv";
+/* Ponte do catálogo: busca lista/guia pelo nosso servidor quando o
+   navegador da TV é bloqueado (CORS/http). Vídeo continua direto. */
+var BRIDGE_URL = "https://rb-gestor.pages.dev/api/ponte";
 var LS = {
   get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
   set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} },
@@ -166,6 +169,7 @@ var state = {
   client: LS.get("rbw_client") || "",
   validUntil: LS.get("rbw_valid_until") || "",
   catalog: { movies: [], series: [], channels: [] },
+  epg: {},
   view: "home", category: "", query: "",
   pollTimer: null, presenceTimer: null,
   playing: null
@@ -245,23 +249,130 @@ function actFail(msg) {
 function loadCatalog(done) {
   var list = state.playlists[state.playlistIndex];
   if (!list || !list.url) { done("Nenhuma lista vinculada a este cliente. Fale com o fornecedor."); return; }
+  state.epg = {};
+  /* Lista http numa página https: o navegador bloqueia direto, então
+     já vai pela ponte sem perder tempo. */
+  if (location.protocol === "https:" && /^http:\/\//i.test(list.url)) {
+    loadViaBridge(done);
+    return;
+  }
   var xhr = new XMLHttpRequest();
   xhr.open("GET", list.url, true);
-  xhr.timeout = 120000;
+  xhr.timeout = 45000;
   xhr.onreadystatechange = function () {
     if (xhr.readyState !== 4) return;
     if (xhr.status >= 200 && xhr.status < 300 && xhr.responseText.indexOf("#EXTM3U") !== -1) {
       parseM3u(xhr.responseText);
       done(null);
-    } else if (xhr.status >= 200 && xhr.status < 300) {
-      done("A lista respondeu, mas não é uma lista M3U válida.");
+      fetchEpg();
     } else {
-      done(corsMessage(xhr.status));
+      /* Bloqueio de navegador/servidor: tenta pela ponte. */
+      loadViaBridge(done);
     }
   };
-  xhr.onerror = function () { done(corsMessage(0)); };
-  xhr.ontimeout = function () { done("A lista demorou demais para baixar. Confira a internet e tente de novo."); };
+  xhr.onerror = function () { loadViaBridge(done); };
+  xhr.ontimeout = function () { loadViaBridge(done); };
   xhr.send();
+}
+function bridgeRequest(tipo, ok, fail) {
+  if (!state.token) { fail(0); return; }
+  var xhr = new XMLHttpRequest();
+  xhr.open("GET", BRIDGE_URL + "?lista=" + state.playlistIndex + "&tipo=" + tipo, true);
+  xhr.setRequestHeader("X-RB-Token", state.token);
+  xhr.timeout = 120000;
+  xhr.onreadystatechange = function () {
+    if (xhr.readyState !== 4) return;
+    if (xhr.status >= 200 && xhr.status < 300) ok(xhr.responseText);
+    else fail(xhr.status);
+  };
+  xhr.onerror = function () { fail(0); };
+  xhr.ontimeout = function () { fail(0); };
+  xhr.send();
+}
+function loadViaBridge(done) {
+  bridgeRequest("lista", function (text) {
+    if (text.indexOf("#EXTM3U") !== -1) {
+      parseM3u(text);
+      done(null);
+      fetchEpg();
+    } else {
+      done(bridgeFailMessage());
+    }
+  }, function () { done(bridgeFailMessage()); });
+}
+function bridgeFailMessage() {
+  return "Não consegui baixar a lista nem direto nem pela nossa ponte. " +
+    "Isso acontece quando o servidor da lista está fora do ar, bloqueia " +
+    "também o nosso servidor ou a lista venceu. Tente de novo, troque de " +
+    "lista no menu ou fale com o fornecedor. Para assistir sem depender " +
+    "disso, use o aplicativo RB Player numa TV Android, TV Box ou Fire TV Stick.";
+}
+/* Guia de canais (EPG) pela ponte: se a lista não tiver guia ou a
+   ponte falhar, fica sem "Agora" e nada quebra. */
+function fetchEpg() {
+  bridgeRequest("epg", function (xml) {
+    try { parseEpg(xml); } catch (e) { return; }
+    if (state.view === "channels" || state.view === "home") render();
+  }, function () {});
+}
+function epgDate(s) {
+  var m = /^(\d{4})(\d{2})(\d{2})(\d{2})(\d{2})(\d{2})\s*([+-]\d{4})?/.exec(s || "");
+  if (!m) return 0;
+  var t = Date.UTC(+m[1], +m[2] - 1, +m[3], +m[4], +m[5], +m[6]);
+  if (m[7]) {
+    var sign = m[7].charAt(0) === "-" ? -1 : 1;
+    t -= sign * (parseInt(m[7].substring(1, 3), 10) * 60 + parseInt(m[7].substring(3, 5), 10)) * 60000;
+  }
+  return t;
+}
+function xmlText(s) {
+  return String(s || "").replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, "$1")
+    .replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"')
+    .replace(/&apos;/g, "'").replace(/&amp;/g, "&").replace(/^\s+|\s+$/g, "");
+}
+function normName(s) {
+  return String(s || "").toLowerCase()
+    .replace(/[áàâãä]/g, "a").replace(/[éèêë]/g, "e").replace(/[íìîï]/g, "i")
+    .replace(/[óòôõö]/g, "o").replace(/[úùûü]/g, "u").replace(/ç/g, "c")
+    .replace(/[^a-z0-9]+/g, " ").replace(/^\s+|\s+$/g, "");
+}
+function parseEpg(xml) {
+  if (!xml || xml.length > 25000000) return;
+  var now = Date.now(), horizon = now + 6 * 60 * 60 * 1000;
+  var names = {}, m, re;
+  re = /<channel[^>]*\bid="([^"]+)"[^>]*>([\s\S]*?)<\/channel>/g;
+  var guard = 0;
+  while ((m = re.exec(xml)) && guard++ < 5000) {
+    var dn = /<display-name[^>]*>([\s\S]*?)<\/display-name>/.exec(m[2]);
+    if (dn) names[normName(xmlText(dn[1]))] = m[1];
+  }
+  var map = {};
+  re = /<programme[^>]*\bstart="([^"]+)"[^>]*\bstop="([^"]+)"[^>]*\bchannel="([^"]+)"[^>]*>([\s\S]*?)<\/programme>/g;
+  guard = 0;
+  while ((m = re.exec(xml)) && guard++ < 60000) {
+    var start = epgDate(m[1]), stop = epgDate(m[2]);
+    if (!start || stop <= now || start >= horizon) continue;
+    var title = /<title[^>]*>([\s\S]*?)<\/title>/.exec(m[4]);
+    if (!title) continue;
+    var entry = map[m[3]] || (map[m[3]] = []);
+    entry.push({ start: start, stop: stop, title: xmlText(title[1]) });
+  }
+  var id;
+  for (id in map) map[id].sort(function (a, b) { return a.start - b.start; });
+  state.epg = { byId: map, byName: names };
+}
+function nowNext(item) {
+  if (!state.epg || !state.epg.byId) return null;
+  var list = (item.tvgId && state.epg.byId[item.tvgId]) ||
+    state.epg.byId[state.epg.byName[normName(item.title)]] || null;
+  if (!list || !list.length) return null;
+  var now = Date.now(), i;
+  for (i = 0; i < list.length; i++) {
+    if (list[i].start <= now && now < list[i].stop) {
+      return { now: list[i].title, next: list[i + 1] ? list[i + 1].title : "" };
+    }
+  }
+  return { now: "", next: list[0].title };
 }
 function corsMessage(status) {
   return "O navegador da TV não conseguiu baixar a lista" +
@@ -283,6 +394,7 @@ function parseM3u(text) {
       pending = {
         name: name.replace(/^\s+|\s+$/g, ""),
         logo: attr(attrs, "tvg-logo"),
+        tvgId: attr(attrs, "tvg-id"),
         group: attr(attrs, "group-title") || ""
       };
     } else if (line.charAt(0) !== "#" && pending) {
@@ -326,7 +438,7 @@ function classify(entry, url, movies, channels, seriesMap, seriesOrder) {
   } else if (isMovie) {
     movies.push({ type: "movie", title: title, logo: entry.logo, group: entry.group, url: url });
   } else {
-    channels.push({ type: "channel", title: title, logo: entry.logo, group: entry.group, url: url });
+    channels.push({ type: "channel", title: title, logo: entry.logo, tvgId: entry.tvgId || "", group: entry.group, url: url });
   }
 }
 /* ---------- Favoritos / continuar ---------- */
@@ -375,8 +487,12 @@ function cardHtml(item, idx) {
 }
 function chanHtml(item, idx) {
   var img = item.logo ? '<img src="' + esc(item.logo) + '" onerror="this.style.display=\'none\'">' : "";
+  var nn = nowNext(item), guide = "";
+  if (nn && nn.now) guide = '<div class="small">Agora: ' + esc(nn.now) +
+    (nn.next ? "<br>A seguir: " + esc(nn.next) : "") + "</div>";
+  else if (nn && nn.next) guide = '<div class="small">A seguir: ' + esc(nn.next) + "</div>";
   return '<div class="chan foc" tabindex="-1" data-kind="item" data-idx="' + idx + '">' + img +
-    '<div class="t">' + esc(item.title) + '</div></div>';
+    '<div class="t">' + esc(item.title) + "</div>" + guide + "</div>";
 }
 var currentItems = [];
 function gridHtml(items, channelStyle) {
