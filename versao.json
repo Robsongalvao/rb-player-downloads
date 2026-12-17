@@ -1,7 +1,13 @@
 {
-  "versao": "1.0.42",
+  "versao": "1.0.43",
   "apk_64_url": "https://robsongalvao.github.io/rb-player-downloads/RB-Player.apk",
+  "apk_64_tamanho": 37351646,
+  "apk_64_sha256": "af0b6dab6dc249c219a43c48f86223abacd5f0334fd152736e5ddfdf0b19c02f",
   "apk_32_url": "https://robsongalvao.github.io/rb-player-downloads/RB-Player-32bits.apk",
+  "apk_32_tamanho": 34671396,
+  "apk_32_sha256": "ae1a1ff5d58a4c78c9f68c23467655194bd30a11465eb97a9e014e8a617fe009",
   "windows_url": "https://robsongalvao.github.io/rb-player-downloads/RB-Player-Windows-instalador.exe",
-  "notas": "Filme 4K com tela escura: deteccao e troca de player automatica. Tela de perfis cabe sem rolar. Voltar do player mantem horizontal."
+  "windows_tamanho": 27074751,
+  "windows_sha256": "a93f16f9b0a1b8d54257d94d4bcb29c7ea678f3b27a9eda45f69edea21d953c4",
+  "notas": "Correcao da atualizacao automatica: permissao de instalar, conferencia do download e mensagens claras. Filme 4K HEVC 10-bit: saida SDR 1080p no caminho software e mensagem especifica se o aparelho nao decodificar."
 }
