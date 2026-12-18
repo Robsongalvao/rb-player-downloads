@@ -1,13 +1,13 @@
 {
-  "versao": "1.0.47",
+  "versao": "1.0.48",
   "apk_64_url": "https://robsongalvao.github.io/rb-player-downloads/RB-Player.apk",
   "apk_64_tamanho": 37485246,
-  "apk_64_sha256": "eaa983f23d911bf0dab0394a306ba853ca1066387d47070aa4674e0336b12e12",
+  "apk_64_sha256": "57daa90ccaadff4cecbc6385c887de6d43ec2596551502f6f73dd689b918591c",
   "apk_32_url": "https://robsongalvao.github.io/rb-player-downloads/RB-Player-32bits.apk",
-  "apk_32_tamanho": 34804996,
-  "apk_32_sha256": "d3cd3ff5221e702ace11c4f419ee51575c72765fefe3eaa817c48890b16f938d",
+  "apk_32_tamanho": 34821380,
+  "apk_32_sha256": "2b2d35a73b4553d0529b39dc89e3a5266cc6b249725b6113188ca892cc61ce86",
   "windows_url": "https://robsongalvao.github.io/rb-player-downloads/RB-Player-Windows-instalador.exe",
-  "windows_tamanho": 27093654,
-  "windows_sha256": "c77ace30f016b5356daae63b475d0cadd271e587ef3b05601f7d282cd3aefec0",
-  "notas": "Menu lateral encolhe para so icones em Canais, Filmes e Series nas telas estreitas, liberando espaco para categorias, lista e previa ficarem legíveis no celular deitado. Ao focar o menu, ele expande de volta."
+  "windows_tamanho": 27096810,
+  "windows_sha256": "a1f02d16b623b442b5c7db4a065deffade59c17e07b395d936e4d790e016f1e3",
+  "notas": "Sem audio duplicado: ao abrir canal, filme ou serie em tela cheia, a previa para e libera o player dela. Filme e episodio abrem no ponto em que a previa estava e, ao voltar, a previa retoma do ponto atual."
 }
