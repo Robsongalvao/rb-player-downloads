@@ -1,13 +1,13 @@
 {
-  "versao": "1.0.50",
+  "versao": "1.0.51",
   "apk_64_url": "https://robsongalvao.github.io/rb-player-downloads/RB-Player.apk",
   "apk_64_tamanho": 37550870,
-  "apk_64_sha256": "39e2f3b8860a7f3d29f1753d3253173e33aec5e8b3fd9588bc47c85f11ebe862",
+  "apk_64_sha256": "11b470a656c74c29b91b3ba92a36008f40fe5d422d606d96d4e7871f552e1f20",
   "apk_32_url": "https://robsongalvao.github.io/rb-player-downloads/RB-Player-32bits.apk",
-  "apk_32_tamanho": 34919768,
-  "apk_32_sha256": "c890aa777e3fef1708abf51a55483430e646daa449b005786d7cbe0aa12fbd68",
+  "apk_32_tamanho": 34936152,
+  "apk_32_sha256": "79a4978e4e809c5e01427e07957987013614af3474c21975c6dc70d274c1b614",
   "windows_url": "https://robsongalvao.github.io/rb-player-downloads/RB-Player-Windows-instalador.exe",
-  "windows_tamanho": 27124156,
-  "windows_sha256": "36db473db18cc4558bb2c53be53d9f3740533ed0c174fa678a5d52f9e70fc07f",
-  "notas": "Celular e tablet compactos, TV continua grande. Canais, filmes e series: 1 toque previa, tocar na previa ou 2 toques tela cheia. Filme e serie com descricao e elenco quando a lista traz. Filme 4K que o aparelho nao suporta troca automaticamente para a versao Full HD da mesma lista, quando ela existe."
+  "windows_tamanho": 27130489,
+  "windows_sha256": "fc3fcffcbb9202c3fdc4fef28d800194456ae04d3884e65751d36fd53f9cdb86",
+  "notas": "Correcoes da 1.0.50: menu sem rotulos cortados, marca consistente, categorias legiveis, previa de canais com imagem (watchdog e tentativa em software), detalhes compactos e painel pequeno de previa no topo de Filmes e Series com a lista aparecendo embaixo. Atualizador com mensagens claras e confirmacao ao reabrir ja atualizado."
 }
