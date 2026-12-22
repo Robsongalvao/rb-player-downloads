@@ -1,13 +1,13 @@
 {
-  "versao": "1.0.49",
+  "versao": "1.0.50",
   "apk_64_url": "https://robsongalvao.github.io/rb-player-downloads/RB-Player.apk",
-  "apk_64_tamanho": 37485330,
-  "apk_64_sha256": "c3ddbeb51258a743c23b4a40ceac9d9d30c4c4a2b7fa0a84fc075af8dbe229c0",
+  "apk_64_tamanho": 37550870,
+  "apk_64_sha256": "39e2f3b8860a7f3d29f1753d3253173e33aec5e8b3fd9588bc47c85f11ebe862",
   "apk_32_url": "https://robsongalvao.github.io/rb-player-downloads/RB-Player-32bits.apk",
-  "apk_32_tamanho": 34821464,
-  "apk_32_sha256": "469260fea8548e57735e2e5c58eb5b0ec77f2abe6411a63e0aaaf6336cf5a9aa",
+  "apk_32_tamanho": 34919768,
+  "apk_32_sha256": "c890aa777e3fef1708abf51a55483430e646daa449b005786d7cbe0aa12fbd68",
   "windows_url": "https://robsongalvao.github.io/rb-player-downloads/RB-Player-Windows-instalador.exe",
-  "windows_tamanho": 27096680,
-  "windows_sha256": "f4754da49fcc4e43259e75f30a28788a82f13de844d05c1ec4b68ebc0c532c8d",
-  "notas": "Novo visual: Inicio com cartoes grandes de Canais, Filmes e Series, Favoritos e Minhas Listas, Continuar Assistindo e Em Alta. Canais, Filmes e Series em grade de posteres - grandes na TV e pequenos no celular. Previa tocando mantida na TV e nos Canais."
+  "windows_tamanho": 27124156,
+  "windows_sha256": "36db473db18cc4558bb2c53be53d9f3740533ed0c174fa678a5d52f9e70fc07f",
+  "notas": "Celular e tablet compactos, TV continua grande. Canais, filmes e series: 1 toque previa, tocar na previa ou 2 toques tela cheia. Filme e serie com descricao e elenco quando a lista traz. Filme 4K que o aparelho nao suporta troca automaticamente para a versao Full HD da mesma lista, quando ela existe."
 }
