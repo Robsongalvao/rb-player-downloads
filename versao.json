@@ -1,13 +1,13 @@
 {
-  "versao": "1.0.48",
+  "versao": "1.0.49",
   "apk_64_url": "https://robsongalvao.github.io/rb-player-downloads/RB-Player.apk",
-  "apk_64_tamanho": 37485246,
-  "apk_64_sha256": "57daa90ccaadff4cecbc6385c887de6d43ec2596551502f6f73dd689b918591c",
+  "apk_64_tamanho": 37485330,
+  "apk_64_sha256": "c3ddbeb51258a743c23b4a40ceac9d9d30c4c4a2b7fa0a84fc075af8dbe229c0",
   "apk_32_url": "https://robsongalvao.github.io/rb-player-downloads/RB-Player-32bits.apk",
-  "apk_32_tamanho": 34821380,
-  "apk_32_sha256": "2b2d35a73b4553d0529b39dc89e3a5266cc6b249725b6113188ca892cc61ce86",
+  "apk_32_tamanho": 34821464,
+  "apk_32_sha256": "469260fea8548e57735e2e5c58eb5b0ec77f2abe6411a63e0aaaf6336cf5a9aa",
   "windows_url": "https://robsongalvao.github.io/rb-player-downloads/RB-Player-Windows-instalador.exe",
-  "windows_tamanho": 27096810,
-  "windows_sha256": "a1f02d16b623b442b5c7db4a065deffade59c17e07b395d936e4d790e016f1e3",
-  "notas": "Sem audio duplicado: ao abrir canal, filme ou serie em tela cheia, a previa para e libera o player dela. Filme e episodio abrem no ponto em que a previa estava e, ao voltar, a previa retoma do ponto atual."
+  "windows_tamanho": 27096680,
+  "windows_sha256": "f4754da49fcc4e43259e75f30a28788a82f13de844d05c1ec4b68ebc0c532c8d",
+  "notas": "Novo visual: Inicio com cartoes grandes de Canais, Filmes e Series, Favoritos e Minhas Listas, Continuar Assistindo e Em Alta. Canais, Filmes e Series em grade de posteres - grandes na TV e pequenos no celular. Previa tocando mantida na TV e nos Canais."
 }
