@@ -1,13 +1,13 @@
 {
-  "versao": "1.0.51",
+  "versao": "1.0.52",
   "apk_64_url": "https://robsongalvao.github.io/rb-player-downloads/RB-Player.apk",
-  "apk_64_tamanho": 37550870,
-  "apk_64_sha256": "11b470a656c74c29b91b3ba92a36008f40fe5d422d606d96d4e7871f552e1f20",
+  "apk_64_tamanho": 37713006,
+  "apk_64_sha256": "1fdef008e7a48acca5a768f1ff976915a8ab1abb5a1e62b8f4b21ab2bd9ab2e3",
   "apk_32_url": "https://robsongalvao.github.io/rb-player-downloads/RB-Player-32bits.apk",
-  "apk_32_tamanho": 34936152,
-  "apk_32_sha256": "79a4978e4e809c5e01427e07957987013614af3474c21975c6dc70d274c1b614",
+  "apk_32_tamanho": 35015148,
+  "apk_32_sha256": "cafb8581e8599e95b3a1b7e4e049277078edf4651ba4e321271067472db3f389",
   "windows_url": "https://robsongalvao.github.io/rb-player-downloads/RB-Player-Windows-instalador.exe",
-  "windows_tamanho": 27130489,
-  "windows_sha256": "fc3fcffcbb9202c3fdc4fef28d800194456ae04d3884e65751d36fd53f9cdb86",
-  "notas": "Correcoes da 1.0.50: menu sem rotulos cortados, marca consistente, categorias legiveis, previa de canais com imagem (watchdog e tentativa em software), detalhes compactos e painel pequeno de previa no topo de Filmes e Series com a lista aparecendo embaixo. Atualizador com mensagens claras e confirmacao ao reabrir ja atualizado."
+  "windows_tamanho": 27157510,
+  "windows_sha256": "2b3a3df168d703ed1ba0da214deed2415056e86f5c9bf33fedebb9917fdce309",
+  "notas": "Guia de Programacao (EPG) em grade: linha do tempo por horario, canais na vertical, blocos proporcionais, linha do agora, busca e categorias, mini-previa do canal focado tocando sem esconder a grade. Botao Guia nos canais e entrada Guia no Inicio (tablet/TV) abrem a grade. Canal sem EPG aparece Sem programacao."
 }
