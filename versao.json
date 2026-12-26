@@ -1,13 +1,13 @@
 {
-  "versao": "1.0.53",
+  "versao": "1.0.54",
   "apk_64_url": "https://robsongalvao.github.io/rb-player-downloads/RB-Player.apk",
-  "apk_64_tamanho": 37713234,
-  "apk_64_sha256": "a24ec21fbbb3cd56c9452bceeb1e7fb3bc82170dfe07f0ce5b8e4f8bceb927f4",
+  "apk_64_tamanho": 37582162,
+  "apk_64_sha256": "1154694a7b3a5fdbc4a2b4b4dad379b3651b2803afe4fc428ddbc407824cf7d2",
   "apk_32_url": "https://robsongalvao.github.io/rb-player-downloads/RB-Player-32bits.apk",
-  "apk_32_tamanho": 35031760,
-  "apk_32_sha256": "97097840c9260b0168ab1a40eb3475d61364b9c51da308e278fa5927237d8bea",
+  "apk_32_tamanho": 34966224,
+  "apk_32_sha256": "0b1556186d8568c9f5a714c971910a6a9fe99925e66a1cabb1b60e56317c62fa",
   "windows_url": "https://robsongalvao.github.io/rb-player-downloads/RB-Player-Windows-instalador.exe",
-  "windows_tamanho": 27134927,
-  "windows_sha256": "f4c36f9a584d899514deb5d290d602e51b1c20831cdba53516608ad99a6716c0",
-  "notas": "Controles do player corrigidos: os botoes somem sozinhos depois de alguns segundos tocando e voltam com toque ou tecla do controle. Canal ao vivo mostra AO VIVO e tempo assistindo, sem botoes de voltar/avancar 10 segundos, sem barra de progresso e sem duracao 00:00. Filme e serie mantem progresso, duracao e +-10 segundos."
+  "windows_tamanho": 27120264,
+  "windows_sha256": "fd1b7340f231624e66e9545af0857a0bf09254ea2da834c870220a0146533599",
+  "notas": "Controles corrigidos nos dois motores: nenhum botao padrao fica preso na tela. Os controles somem sozinhos depois de alguns segundos tocando e voltam com toque ou tecla do controle. Canal ao vivo mostra AO VIVO e tempo assistindo, sem botoes de voltar/avancar 10 segundos, sem barra de progresso e sem duracao 00:00. Filme e serie mantem progresso, duracao e +-10 segundos. Confira em Configuracoes: Versao atual 1.0.54."
 }
