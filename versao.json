@@ -1,13 +1,13 @@
 {
-  "versao": "1.0.52",
+  "versao": "1.0.53",
   "apk_64_url": "https://robsongalvao.github.io/rb-player-downloads/RB-Player.apk",
-  "apk_64_tamanho": 37713006,
-  "apk_64_sha256": "1fdef008e7a48acca5a768f1ff976915a8ab1abb5a1e62b8f4b21ab2bd9ab2e3",
+  "apk_64_tamanho": 37713234,
+  "apk_64_sha256": "a24ec21fbbb3cd56c9452bceeb1e7fb3bc82170dfe07f0ce5b8e4f8bceb927f4",
   "apk_32_url": "https://robsongalvao.github.io/rb-player-downloads/RB-Player-32bits.apk",
-  "apk_32_tamanho": 35015148,
-  "apk_32_sha256": "cafb8581e8599e95b3a1b7e4e049277078edf4651ba4e321271067472db3f389",
+  "apk_32_tamanho": 35031760,
+  "apk_32_sha256": "97097840c9260b0168ab1a40eb3475d61364b9c51da308e278fa5927237d8bea",
   "windows_url": "https://robsongalvao.github.io/rb-player-downloads/RB-Player-Windows-instalador.exe",
-  "windows_tamanho": 27157510,
-  "windows_sha256": "2b3a3df168d703ed1ba0da214deed2415056e86f5c9bf33fedebb9917fdce309",
-  "notas": "Guia de Programacao (EPG) em grade: linha do tempo por horario, canais na vertical, blocos proporcionais, linha do agora, busca e categorias, mini-previa do canal focado tocando sem esconder a grade. Botao Guia nos canais e entrada Guia no Inicio (tablet/TV) abrem a grade. Canal sem EPG aparece Sem programacao."
+  "windows_tamanho": 27134927,
+  "windows_sha256": "f4c36f9a584d899514deb5d290d602e51b1c20831cdba53516608ad99a6716c0",
+  "notas": "Controles do player corrigidos: os botoes somem sozinhos depois de alguns segundos tocando e voltam com toque ou tecla do controle. Canal ao vivo mostra AO VIVO e tempo assistindo, sem botoes de voltar/avancar 10 segundos, sem barra de progresso e sem duracao 00:00. Filme e serie mantem progresso, duracao e +-10 segundos."
 }
